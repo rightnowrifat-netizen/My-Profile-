@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redwan Ahmed Rifat | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0a0f1c;
+    --glass:rgba(255,255,255,0.05);
+    --neon:#00f5ff;
+    --neon2:#7b61ff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* GRID BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    z-index:-1;
+}
+
+/* GENERAL */
+section{
+    padding:80px 8%;
+}
+
+.title{
+    font-size:32px;
+    margin-bottom:40px;
+    text-align:center;
+    background:linear-gradient(45deg,var(--neon),var(--neon2));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero h1{
+    font-size:48px;
+    text-shadow:0 0 20px var(--neon);
+}
+
+.typing{
+    margin-top:15px;
+    font-size:20px;
+    color:var(--neon);
+    height:30px;
+}
+
+.btns{
+    margin-top:25px;
+}
+
+.btn{
+    padding:12px 22px;
+    margin:8px;
+    border:none;
+    background:var(--glass);
+    color:white;
+    backdrop-filter:blur(10px);
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.btn:hover{
+    box-shadow:0 0 15px var(--neon);
+    transform:translateY(-3px);
+}
+
+/* GLASS CARD */
+.glass{
+    background:var(--glass);
+    border-radius:12px;
+    padding:25px;
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.07);
+    transition:.3s;
+}
+
+.glass:hover{
+    box-shadow:0 0 20px rgba(0,245,255,.4);
+    transform:translateY(-5px);
+}
+
+/* ABOUT */
+.about p{
+    text-align:center;
+    line-height:1.8;
+    max-width:800px;
+    margin:auto;
+}
+
+/* SKILLS */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.bar{
+    height:8px;
+    background:#111;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    border-radius:10px;
+    transition:2s;
+}
+
+/* SERVICES */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* PORTFOLIO */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.project img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.stats h2{
+    color:var(--neon);
+}
+
+/* CONTACT */
+.contact-links{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.contact-links a{
+    color:var(--neon);
+    text-decoration:none;
+    margin:0 10px;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+}
+
+input,textarea{
+    margin:8px 0;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    background:var(--glass);
+    color:white;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    margin-top:40px;
+}
+
+/* REVEAL */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Redwan Ahmed Rifat</h1>
+        <div class="typing"></div>
+        <div class="btns">
+            <button class="btn">Hire Me</button>
+            <button class="btn">Download CV</button>
+            <button class="btn">Contact</button>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal">
+    <h2 class="title">About Me</h2>
+    <div class="glass">
+        <p>
+            I am a passionate programmer, designer and editor who loves building
+            modern digital experiences. I enjoy combining creativity with technology,
+            learning new tools and moving toward my goal of becoming a professional
+            software engineer capable of working with global clients.
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="reveal">
+    <h2 class="title">Skills</h2>
+    <div class="skills-grid">
+        <div class="glass">
+            Computer Knowledge
+            <div class="bar"><div class="fill" data-width="90%"></div></div>
+        </div>
+        <div class="glass">
+            Photography
+            <div class="bar"><div class="fill" data-width="80%"></div></div>
+        </div>
+        <div class="glass">
+            Video Editing
+            <div class="bar"><div class="fill" data-width="85%"></div></div>
+        </div>
+        <div class="glass">
+            Graphics Design
+            <div class="bar"><div class="fill" data-width="88%"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="reveal">
+    <h2 class="title">Services</h2>
+    <div class="cards">
+        <div class="glass">Graphic Design</div>
+        <div class="glass">Video Editing</div>
+        <div class="glass">Photography</div>
+        <div class="glass">Tech Support</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="reveal">
+    <h2 class="title">Projects</h2>
+    <div class="projects">
+        <div class="glass project">
+            <img src="https://picsum.photos/400/250?1">
+            Portfolio Website
+        </div>
+        <div class="glass project">
+            <img src="https://picsum.photos/400/250?2">
+            Video Editing Work
+        </div>
+        <div class="glass project">
+            <img src="https://picsum.photos/400/250?3">
+            Poster Design
+        </div>
+    </div>
+</section>
+
+<!-- GOALS -->
+<section class="reveal">
+    <h2 class="title">Future Goal</h2>
+    <div class="glass" style="text-align:center;">
+        To become a skilled software engineer and build impactful technology
+        products for people around the world.
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="reveal">
+    <h2 class="title">Statistics</h2>
+    <div class="stats">
+        <div class="glass"><h2>20+</h2>Projects</div>
+        <div class="glass"><h2>10+</h2>Happy Clients</div>
+        <div class="glass"><h2>4</h2>Core Skills</div>
+        <div class="glass"><h2>1000+</h2>Learning Hours</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="reveal">
+    <h2 class="title">Contact</h2>
+
+    <div class="contact-links">
+        <a href="https://www.facebook.com/share/1DeyN4Hc1x/" target="_blank">Facebook</a>
+        <a href="https://wa.me/8801302117823">WhatsApp</a>
+    </div>
+
+    <form class="glass">
+        <input placeholder="Your Name">
+        <input placeholder="Email">
+        <textarea rows="4" placeholder="Message"></textarea>
+        <button class="btn">Send</button>
+    </form>
+</section>
+
+<footer>
+    © Redwan Ahmed Rifat. All rights reserved.
+</footer>
+
+<script>
+// typing effect
+const text = ["Programmer","Graphics Designer","Video Editor"];
+let i=0,j=0,current="",isDeleting=false;
+const typing=document.querySelector(".typing");
+
+function type(){
+    if(i<text.length){
+        if(!isDeleting && j<=text[i].length){
+            current=text[i].substring(0,j++);
+        }
+        if(isDeleting && j>=0){
+            current=text[i].substring(0,j--);
+        }
+        typing.innerHTML=current;
+
+        if(j==text[i].length) isDeleting=true;
+        if(j==0){isDeleting=false;i++;}
+    }else i=0;
+    setTimeout(type,100);
+}
+type();
+
+// reveal on scroll
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+    reveals.forEach(r=>{
+        const win=window.innerHeight;
+        if(r.getBoundingClientRect().top < win-100){
+            r.classList.add("active");
+        }
+    });
+});
+
+// skill animation
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".fill").forEach(f=>{
+        if(f.getBoundingClientRect().top < window.innerHeight){
+            f.style.width=f.dataset.width;
+        }
+    });
+});
+</script>
+
+</body>
+</html>
